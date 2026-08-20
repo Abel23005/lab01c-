@@ -41,7 +41,11 @@ class Program
             Console.WriteLine("3. Salir");
             Console.Write("Seleccione una opción: ");
 
-            opcion = Convert.ToInt32(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out opcion))
+            {
+                Console.WriteLine("Error: ingrese solamente un número.");
+                continue;
+            }
 
             switch (opcion)
             {
@@ -80,7 +84,14 @@ class Program
         }
 
         Console.Write("Seleccione un vehículo: ");
-        int seleccion = Convert.ToInt32(Console.ReadLine());
+
+        int seleccion;
+
+        if (!int.TryParse(Console.ReadLine(), out seleccion))
+        {
+            Console.WriteLine("Error: ingrese solamente un número.");
+            return;
+        }
 
         if (seleccion < 1 || seleccion > vehiculos.Count)
         {
@@ -89,9 +100,23 @@ class Program
         }
 
         Console.Write("Ingrese la distancia del viaje en kilómetros: ");
-        double distancia = Convert.ToDouble(Console.ReadLine());
 
-        Vehiculo vehiculoSeleccionado = vehiculos[seleccion - 1];
+        double distancia;
+
+        if (!double.TryParse(Console.ReadLine(), out distancia))
+        {
+            Console.WriteLine("Error: ingrese una distancia válida.");
+            return;
+        }
+
+        if (distancia <= 0)
+        {
+            Console.WriteLine("La distancia debe ser mayor que 0.");
+            return;
+        }
+
+        Vehiculo vehiculoSeleccionado =
+            vehiculos[seleccion - 1];
 
         double costo =
             vehiculoSeleccionado.CalcularCostoViaje(distancia);
@@ -101,6 +126,16 @@ class Program
         Console.WriteLine(
             "Vehículo: " +
             vehiculoSeleccionado.GetType().Name
+        );
+
+        Console.WriteLine(
+            "Marca: " +
+            vehiculoSeleccionado.ObtenerMarca()
+        );
+
+        Console.WriteLine(
+            "Modelo: " +
+            vehiculoSeleccionado.ObtenerModelo()
         );
 
         Console.WriteLine(
